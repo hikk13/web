@@ -1,5 +1,17 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <h2>Главная страница</h2>
+<main class="hero">
+    <div class="hero-content">
+        <h1>Коллекции всего, что вас увлекает</h1>
+        <p class="hero-description">
+            Создавайте собственные подборки фильмов, игр, книг, музыки и многого другого.
+            Делитесь коллекциями с друзьями или делайте их публичными,
+            чтобы найти единомышленников по всему миру.
+        </p>
+        <div class="hero-actions">
+            <a href="{{ url_for('register') }}" class="btn btn-primary">Pегистрация</a>
+        </div>
+    </div>
+</main>
 {% endblock %}
