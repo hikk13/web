@@ -10,10 +10,11 @@
     <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/style.css') }}">
     <title>{{title}}</title>
   </head>
-  <body>
+  <body style="background: linear-gradient(135deg, #1e1e2f, #2a2a4a)">
     <header>
       <nav class="navbar navbar-warning bg-warning">
         <h1>Ucollections</h1>
+        {% block buttons %}{% endblock %}
       </nav>
     </header>
     <main role="main" class="container">

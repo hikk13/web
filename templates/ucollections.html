@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block buttons %}
+<div>
+    <a class="btn btn-dark " href="/profile">Мой профиль</a>
+    <a class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#staticBackdrop">Выйти из аккаунта</a>
+    <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1"
+         aria-labelledby="staticBackdropLabel" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content bg-dark text-white">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="staticBackdropLabel">Подтверждение выхода из аккаунта</h1>
+                </div>
+                <div class="modal-body">
+                    <p>Вы уверены, что хотите выйти?</p>
+                </div>
+                <div class="modal-footer">
+                    <a class="btn btn-primary" href="/logout">Да</a>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

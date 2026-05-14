@@ -1,0 +1,72 @@
+{% extends "ucollections.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Создать новую коллекцию</h2>
+    <form action="" method="POST">
+        {{ form.hidden_tag() }}
+        <div class="mb-3">
+            {{ form.name.label(class="form-label") }}
+            {{ form.name(class="form-control") }}
+            {% for error in form.name.errors %}
+                <div class="text-danger">{{ error }}</div>
+            {% endfor %}
+        </div>
+        <div class="mb-3">
+            {{ form.description.label(class="form-label") }}
+            {{ form.description(class="form-control", rows=3) }}
+        </div>
+        <div class="row mb-3">
+            <div class="col-md-6">
+                {{ form.category.label(class="form-label") }}
+                {{ form.category(class="form-select") }}
+            </div>
+            <div class="col-md-6">
+                <div class="form-check mt-4">
+                    {{ form.is_private(class="form-check-input") }}
+                    {{ form.is_private.label(class="form-check-label") }}
+                </div>
+            </div>
+        </div>
+        <hr>
+        <h4>Элементы коллекции</h4>
+        <div id="items-container">
+            {% for item_form in form.items %}
+            <div class="item-block card mb-3 p-3">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        {{ item_form.title.label(class="form-label") }}
+                        {{ item_form.title(class="form-control") }}
+                        {% for error in item_form.title.errors %}
+                            <div class="text-danger">{{ error }}</div>
+                        {% endfor %}
+                    </div>
+                    <div class="col-md-2">
+                        {{ item_form.year.label(class="form-label") }}
+                        {{ item_form.year(class="form-control") }}
+                    </div>
+                    <div class="col-md-2">
+                        {{ item_form.rating.label(class="form-label") }}
+                        {{ item_form.rating(class="form-control") }}
+                    </div>
+                    <div class="col-md-2">
+                        {{ item_form.status.label(class="form-label") }}
+                        {{ item_form.status(class="form-select") }}
+                    </div>
+                    <div class="col-12">
+                        {{ item_form.notes.label(class="form-label") }}
+                        {{ item_form.notes(class="form-control", rows=2) }}
+                    </div>
+                </div>
+                {% if loop.index0 > 0 or form.items | length > 1 %}
+                <button type="submit" name="remove_item_{{ loop.index0 }}" class="btn btn-sm btn-danger mt-2">Удалить элемент</button>
+                {% endif %}
+            </div>
+            {% endfor %}
+        </div>
+        <button type="submit" name="add_item" class="btn btn-success mb-3">+ Добавить элемент</button>
+        <br>
+        {{ form.submit(class="btn btn-primary") }}
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends "ucollections.html" %}
+
+{% block content %}
+<p></p>
+<h2>Список коллекций {{current_user.name}}</h2>
+<p></p>
+<a href="/create_collection" class="btn btn-light">Создать коллекцию</a>
+<p></p>
+{% if collections %}
+<div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    {% for collection in collections %}
+    <div class="col">
+        <div class="card h-100 shadow-sm">
+            <div class="card-body">
+                <h5 class="card-title">{{ collection.name }}</h5>
+                <p class="card-text text-muted">
+                    {{ collection.description[:100] if collection.description else 'Нет описания' }}
+                </p>
+                <p class="card-text">
+                    <small class="text-muted">
+                        📦 {{ collection.items_count }} элементов |
+                        🕒 {{ collection.created_date.strftime('%d.%m.%Y') }}
+                    </small>
+                </p>
+                <div class="d-flex justify-content-between">
+                    <a href="{{ url_for('view_collection', collection_id=collection.id) }}"
+                       class="btn btn-sm btn-outline-primary">Открыть</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% if pages > 1 %}
+<nav aria-label="Навигация по коллекциям" class="mt-5">
+    <ul class="pagination justify-content-center">
+        <li class="page-item {% if page <= 1 %}disabled{% endif %}">
+            <a class="page-link"
+               href="{{ url_for('my_collections', page=page-1) if page > 1 else '#' }}">
+                &laquo; Назад
+            </a>
+        </li>
+        {% for p in range(1, pages + 1) %}
+            <li class="page-item {% if p == page %}active{% endif %}">
+                <a class="page-link" href="{{ url_for('my_collections', page=p) }}">{{ p }}</a>
+            </li>
+        {% endfor %}
+        <li class="page-item {% if page >= pages %}disabled{% endif %}">
+            <a class="page-link"
+               href="{{ url_for('my_collections', page=page+1) if page < pages else '#' }}">
+                Вперёд &raquo;
+            </a>
+        </li>
+    </ul>
+</nav>
+{% endif %}
+{% else %}
+<div class="alert alert-info text-center" role="alert">
+    У вас пока нет ни одной коллекции. Нажмите «Создать коллекцию», чтобы начать.
+</div>
+{% endif %}
+{% endblock %}

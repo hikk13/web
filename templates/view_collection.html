@@ -1,0 +1,34 @@
+{% extends "ucollections.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h2>{{ collection.name }}</h2>
+        <a href="/my_collections" class="btn btn-secondary">← Назад к моим коллекциям</a>
+    </div>
+    <p class="text-muted">{{ collection.description or 'Нет описания' }}</p>
+    <p><strong>Категория:</strong> {{ collection.category_name }}</p>
+    <p><strong>Дата создания:</strong> {{ collection.created_date.strftime('%d.%m.%Y') }}</p>
+    <hr>
+    <h4>Элементы коллекции ({{ collection.items_count }})</h4>
+    {% if items %}
+        <div class="row row-cols-1 row-cols-md-2 g-4">
+            {% for item in items %}
+                <div class="col">
+                    <div class="card h-100">
+                        <div class="card-body">
+                            <h5 class="card-title">{{ item.title }}</h5>
+                            {% if item.year %}<p class="card-text">Год: {{ item.year }}</p>{% endif %}
+                            {% if item.rating %}<p class="card-text">Рейтинг: {{ item.rating }}/10</p>{% endif %}
+                            <p class="card-text">Статус: {{ item.status_name }}</p>
+                            <p class="card-text">{{ item.notes[:200] if item.notes else '' }}</p>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="alert alert-info">В этой коллекции пока нет элементов.</div>
+    {% endif %}
+</div>
+{% endblock %}

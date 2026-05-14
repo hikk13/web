@@ -1,0 +1,52 @@
+{% extends "ucollections.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3>Мой профиль</h3>
+                    <a href="{{ url_for('my_collections') }}" class="text-white" style="font-size: 1.5rem; text-decoration: none;">&times;</a>
+                </div>
+                <div class="card-body text-center">
+                    <div class="mb-3">
+                        {% if user.avatar %}
+                            <img src="{{ url_for('static', filename='uploads/avatars/' + user.avatar) }}"
+                                 alt="Avatar" class="rounded-circle avatar-img">
+                        {% else %}
+                            <img src="{{ url_for('static', filename='img/default_avatar.png') }}"
+                                 alt="Default Avatar" class="rounded-circle avatar-img">
+                        {% endif %}
+                    </div>
+                    <form method="POST" enctype="multipart/form-data">
+                        {{ form.hidden_tag() }}
+                        <div class="mb-3 text-start">
+                            {{ form.name.label(class="form-label") }}
+                            {{ form.name(class="form-control") }}
+                        </div>
+                        <div class="mb-3 text-start">
+                            {{ form.email.label(class="form-label") }}
+                            {{ form.email(class="form-control") }}
+                        </div>
+                        <div class="mb-3 text-start">
+                            {{ form.avatar.label(class="form-label") }}
+                            {{ form.avatar(class="form-control") }}
+                        </div>
+                        {{ form.submit(class="btn btn-primary w-100") }}
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<style>
+    .avatar-img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+</style>
+{% endblock %}

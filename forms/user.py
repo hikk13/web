@@ -1,4 +1,5 @@
 from flask_wtf import FlaskForm
+from flask_wtf.file import FileField, FileAllowed
 from wtforms import PasswordField, StringField, SubmitField, EmailField, BooleanField
 from wtforms.validators import DataRequired
 
@@ -8,7 +9,8 @@ class RegisterForm(FlaskForm):
     password = PasswordField('Пароль', validators=[DataRequired()])
     password_again = PasswordField('Повторите пароль', validators=[DataRequired()])
     name = StringField('Имя пользователя', validators=[DataRequired()])
-    submit = SubmitField('Войти')
+    remember_me = BooleanField('Запомнить меня')
+    submit = SubmitField('Зарегистрироваться')
 
 
 class LoginForm(FlaskForm):
@@ -16,3 +18,10 @@ class LoginForm(FlaskForm):
     password = PasswordField('Пароль', validators=[DataRequired()])
     remember_me = BooleanField('Запомнить меня')
     submit = SubmitField('Войти')
+
+
+class ProfileForm(FlaskForm):
+    name = StringField("Имя пользователя", validators=[DataRequired()])
+    email = EmailField("Почта", validators=[DataRequired()])
+    avatar = FileField("Аватар", validators=[FileAllowed(["jpg", "png", "jpeg"], "Только изображения!")])
+    submit = SubmitField("Сохранить изменения")

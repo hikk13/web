@@ -1,7 +1,9 @@
 {% extends "base.html" %}
 
 {% block content %}
-<h1>Регистрация</h1>
+<p></p>
+<h2>Регистрация</h2>
+<p></p>
 <form action="" method="post">
     {{ form.hidden_tag() }}
     <p>
@@ -40,7 +42,10 @@
             </p>
         {% endfor %}
     </p>
+    <p>{{ form.remember_me() }} {{ form.remember_me.label }}</p>
     <p>{{ form.submit(type="submit", class="btn btn-primary") }}</p>
-    {{message}}
+    {% if message %}
+        <div class="alert alert-danger" role="alert">{{message}}</div>
+    {% endif %}
 </form>
 {% endblock %}
